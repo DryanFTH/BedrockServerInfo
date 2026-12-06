@@ -1,0 +1,39 @@
+{
+    "name": "dryanfth/bedrock-server-info",
+    "type": "library",
+    "description": "Query Minecraft Bedrock server information over RakNet and NetherNet.",
+    "keywords": [
+        "minecraft",
+        "bedrock",
+        "server",
+        "raknet",
+        "nethernet"
+    ],
+    "license": "MIT",
+    "homepage": "https://github.com/DryanFTH/BedrockServerInfo",
+    "support": {
+        "source": "https://github.com/DryanFTH/BedrockServerInfo",
+        "issues": "https://github.com/DryanFTH/BedrockServerInfo/issues"
+    },
+    "authors": [
+        {
+            "name": "DryanFTH",
+            "email": "dryanfth23@gmail.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Dryanfth\\BedrockServerInfo\\": "packages/php/src/"
+        }
+    },
+    "scripts": {
+        "test": "php packages/php/tests/query-guards.php",
+        "check": [
+            "@test",
+            "@composer validate --no-check-publish"
+        ]
+    }
+}
