@@ -1,0 +1,50 @@
+{
+    "name": "bedrock-server-info",
+    "version": "1.0.0",
+    "description": "Query Minecraft Bedrock server information over RakNet and NetherNet.",
+    "keywords": [
+        "minecraft",
+        "bedrock",
+        "server",
+        "raknet",
+        "nethernet"
+    ],
+    "license": "MIT",
+    "author": "DryanFTH",
+    "homepage": "https://github.com/DryanFTH/BedrockServerInfo",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DryanFTH/BedrockServerInfo.git"
+    },
+    "type": "module",
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "engines": {
+        "node": ">=18"
+    },
+    "scripts": {
+        "build": "tsc",
+        "typecheck": "tsc --noEmit",
+        "test": "pnpm build && node --test tests/*.test.js",
+        "check": "pnpm test",
+        "prepublishOnly": "pnpm build",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "devDependencies": {
+        "@trivago/prettier-plugin-sort-imports": "^6.0.3",
+        "@types/node": "^22.20.7",
+        "prettier": "^3.10.2",
+        "typescript": "^7.0.2"
+    }
+}
