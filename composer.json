@@ -1,5 +1,6 @@
 {
     "name": "dryanfth/bedrock-server-info",
+    "version": "1.0.1",
     "type": "library",
     "description": "Query Minecraft Bedrock server information over RakNet and NetherNet.",
     "keywords": [
