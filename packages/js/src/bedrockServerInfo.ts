@@ -6,6 +6,24 @@ import { queryRakNet } from './transport/raknet.js';
 export type Transport = 'raknet' | 'nethernet' | 'auto';
 
 export class BedrockServerInfo {
+    /**
+     * Query a Bedrock server using NetherNet, RakNet, or automatic selection.
+     *
+     * @param host Server hostname, IP address, or NetherNet HTTP(S) URL.
+     * @param port Server port. Defaults to `19132`.
+     * @param timeout Request timeout in seconds. Defaults to `4`.
+     * @param transport Transport to use: `raknet`, `nethernet`, or `auto`.
+     *     Defaults to `auto`. Values are trimmed and case-insensitive.
+     * @returns Promise resolving to the server information.
+     * @throws {ServerInfoException} When the host is empty, port is outside
+     *     `1`–`65535`, timeout is not finite and positive, transport is
+     *     unsupported, or the query fails.
+     *
+     * With `auto`, HTTP(S) URLs use NetherNet only. Other hosts try NetherNet
+     * first, then RakNet if NetherNet fails with `ServerInfoException`. If both
+     * fail with `ServerInfoException`, the method throws `query_failed` with
+     * both failure messages. Other errors are rethrown without fallback.
+     */
     static async query(
         host: string,
         port = 19132,
