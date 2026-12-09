@@ -1,6 +1,6 @@
 {
     "name": "bedrock-server-info",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Query Minecraft Bedrock server information over RakNet and NetherNet.",
     "keywords": [
         "minecraft",
